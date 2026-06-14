@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mau Nggak Jadi Pacarku? 💕</title>
+    <meta name="description" content="Sebuah pertanyaan spesial untukmu...">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            background: #1a0a1e;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ===== ANIMATED GRADIENT BG ===== */
+        .bg-gradient {
+            position: fixed; inset: 0; z-index: 0;
+            background: linear-gradient(125deg, #1a0a2e, #2d1b4e, #4a1942, #2d1b4e, #1a0a2e);
+            background-size: 400% 400%;
+            animation: auroras 15s ease infinite;
+        }
+        @keyframes auroras {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== ANIMATED BLOBS ===== */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 1;
+            animation: blobMove 20s ease-in-out infinite alternate;
+        }
+        .blob-1 { width: 400px; height: 400px; background: #e91e63; top: -100px; left: -100px; animation-duration: 18s; }
+        .blob-2 { width: 350px; height: 350px; background: #9c27b0; bottom: -80px; right: -80px; animation-duration: 22s; animation-delay: -5s; }
+        .blob-3 { width: 300px; height: 300px; background: #f06292; top: 50%; left: 50%; animation-duration: 25s; animation-delay: -10s; }
+
+        @keyframes blobMove {
+            0%   { transform: translate(0, 0) scale(1); }
+            33%  { transform: translate(80px, -60px) scale(1.15); }
+            66%  { transform: translate(-40px, 40px) scale(0.9); }
+            100% { transform: translate(60px, 20px) scale(1.1); }
+        }
+
+        /* ===== STAR PARTICLES ===== */
+        .stars-container { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+        .star {
+            position: absolute;
+            width: 3px; height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--dur) ease-in-out infinite;
+            opacity: 0;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* ===== FLOATING EMOJIS ===== */
+        .emoji-container { position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+        .floating-emoji {
+            position: absolute; bottom: -60px;
+            animation: floatUp linear infinite;
+            user-select: none;
+            filter: drop-shadow(0 0 6px rgba(255,100,150,0.5));
+        }
+        @keyframes floatUp {
+            0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+            10%  { opacity: 0.8; }
+            80%  { opacity: 0.4; }
+            100% { transform: translateY(-115vh) rotate(360deg) scale(0.4); opacity: 0; }
+        }
+        .floating-emoji:nth-child(1)  { left: 3%;  font-size: 22px; animation-duration: 10s; animation-delay: 0s; }
+        .floating-emoji:nth-child(2)  { left: 11%; font-size: 16px; animation-duration: 13s; animation-delay: 1.5s; }
+        .floating-emoji:nth-child(3)  { left: 20%; font-size: 28px; animation-duration: 11s; animation-delay: 0.8s; }
+        .floating-emoji:nth-child(4)  { left: 30%; font-size: 18px; animation-duration: 14s; animation-delay: 3s; }
+        .floating-emoji:nth-child(5)  { left: 40%; font-size: 24px; animation-duration: 9s;  animation-delay: 2s; }
+        .floating-emoji:nth-child(6)  { left: 50%; font-size: 20px; animation-duration: 12s; animation-delay: 4s; }
+        .floating-emoji:nth-child(7)  { left: 58%; font-size: 30px; animation-duration: 10s; animation-delay: 1s; }
+        .floating-emoji:nth-child(8)  { left: 66%; font-size: 14px; animation-duration: 15s; animation-delay: 2.5s; }
+        .floating-emoji:nth-child(9)  { left: 75%; font-size: 26px; animation-duration: 11s; animation-delay: 0.5s; }
+        .floating-emoji:nth-child(10) { left: 85%; font-size: 20px; animation-duration: 13s; animation-delay: 3.5s; }
+        .floating-emoji:nth-child(11) { left: 8%;  font-size: 19px; animation-duration: 14s; animation-delay: 5s; }
+        .floating-emoji:nth-child(12) { left: 45%; font-size: 25px; animation-duration: 10s; animation-delay: 6s; }
+        .floating-emoji:nth-child(13) { left: 93%; font-size: 17px; animation-duration: 12s; animation-delay: 4.5s; }
+
+        /* ===== SPARKLE CURSOR ===== */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: sparkleAnim 0.6s ease-out forwards;
+            font-size: 14px;
+            user-select: none;
+        }
+        @keyframes sparkleAnim {
+            0%   { opacity: 1; transform: scale(1) translateY(0); }
+            100% { opacity: 0; transform: scale(0) translateY(-30px); }
+        }
+
+        /* ===== GLASSMORPHISM CARD ===== */
+        .card {
+            position: relative; z-index: 10;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 28px;
+            padding: 40px 36px 32px;
+            max-width: 440px; width: 92%;
+            text-align: center;
+            box-shadow: 0 8px 40px rgba(233, 30, 99, 0.2), 0 0 80px rgba(156, 39, 176, 0.1), inset 0 1px 0 rgba(255,255,255,0.15);
+            animation: cardEntry 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+        .card::before {
+            content: ''; position: absolute; inset: -2px;
+            border-radius: 30px; padding: 2px;
+            background: linear-gradient(135deg, rgba(233,30,99,0.4), transparent, rgba(156,39,176,0.4));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            pointer-events: none;
+        }
+        @keyframes cardEntry {
+            0%   { opacity: 0; transform: scale(0.7) translateY(60px) rotateX(10deg); }
+            100% { opacity: 1; transform: scale(1) translateY(0) rotateX(0); }
+        }
+        .card-gif {
+            width: 200px; height: 200px; object-fit: cover;
+            border-radius: 18px; margin-bottom: 18px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+            transition: transform 0.4s ease;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        .card-gif:hover { transform: scale(1.06) rotate(1deg); }
+        .card h1 {
+            font-size: 1.55rem; font-weight: 800;
+            background: linear-gradient(135deg, #f8bbd0, #f48fb1, #e91e63);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; margin-bottom: 6px; line-height: 1.35;
+        }
+        .card .subtitle {
+            font-size: 0.9rem; color: rgba(255,255,255,0.55);
+            margin-bottom: 20px; font-weight: 400;
+        }
+
+        /* ===== LOVE METER ===== */
+        .love-meter {
+            margin-bottom: 22px; padding: 0 10px;
+            opacity: 0; transform: translateY(10px);
+            transition: all 0.5s ease;
+        }
+        .love-meter.visible { opacity: 1; transform: translateY(0); }
+        .love-meter-label {
+            font-size: 0.78rem; color: rgba(255,255,255,0.5);
+            margin-bottom: 6px; display: flex;
+            justify-content: space-between; align-items: center;
+        }
+        .love-meter-label span:last-child { font-size: 0.85rem; }
+        .love-meter-bar {
+            height: 8px; border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            overflow: hidden; position: relative;
+        }
+        .love-meter-fill {
+            height: 100%; border-radius: 10px;
+            background: linear-gradient(90deg, #e91e63, #ff5722, #ff9800);
+            width: 0%; transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 0 12px rgba(233,30,99,0.5);
+        }
+
+        /* ===== ESCAPE COUNTER ===== */
+        .escape-counter {
+            font-size: 0.78rem; color: rgba(255,255,255,0.4);
+            margin-top: 14px; min-height: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-group {
+            display: flex; gap: 14px; justify-content: center;
+            align-items: center; flex-wrap: wrap; min-height: 56px;
+        }
+        .btn {
+            padding: 14px 36px; border: none; border-radius: 50px;
+            font-family: 'Outfit', sans-serif; font-size: 1.05rem;
+            font-weight: 700; cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            letter-spacing: 0.3px; position: relative; outline: none;
+        }
+        .btn-yes {
+            background: linear-gradient(135deg, #e91e63, #c2185b);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(233, 30, 99, 0.5);
+            animation: gentlePulse 2s ease-in-out infinite;
+        }
+        @keyframes gentlePulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(233,30,99,0.5); }
+            50%      { box-shadow: 0 4px 35px rgba(233,30,99,0.7); }
+        }
+        .btn-yes:hover {
+            transform: translateY(-3px) scale(1.07);
+            box-shadow: 0 8px 30px rgba(233,30,99,0.6);
+        }
+        .btn-yes.grow { padding: 16px 44px; font-size: 1.1rem; }
+        .btn-no {
+            background: linear-gradient(135deg, #616161, #424242);
+            color: rgba(255,255,255,0.85);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        .btn-no.runaway { position: fixed; z-index: 9999; }
+        .btn-yes.accepted {
+            animation: popBig 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes popBig {
+            0%   { transform: scale(1); }
+            50%  { transform: scale(1.3); }
+            100% { transform: scale(1.18); }
+        }
+
+        /* ===== TOAST MESSAGES ===== */
+        .toast {
+            position: fixed; top: 30px; left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            z-index: 10000;
+            background: rgba(30, 10, 40, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(233,30,99,0.3);
+            color: #fff; padding: 12px 24px;
+            border-radius: 50px; font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem; font-weight: 600;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            white-space: nowrap;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        /* ===== SUCCESS ===== */
+        .card.success h1 {
+            background: linear-gradient(135deg, #ffcdd2, #f48fb1, #e91e63);
+            -webkit-background-clip: text; background-clip: text;
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti-piece {
+            position: fixed; top: -20px; z-index: 9998;
+            animation: confettiFall linear forwards;
+            pointer-events: none;
+        }
+        @keyframes confettiFall {
+            0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(115vh) rotate(720deg) scale(0.5); opacity: 0; }
+        }
+
+        /* ===== HEART BURST on success ===== */
+        .heart-burst {
+            position: fixed; pointer-events: none; z-index: 9997;
+            font-size: 24px; animation: burstUp 1.5s ease-out forwards;
+        }
+        @keyframes burstUp {
+            0%   { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-200px) scale(1.5); }
+        }
+
+        .heart-pulse { animation: heartPulse 1s ease-in-out infinite; display: inline-block; }
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.15); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .card { padding: 28px 18px 24px; border-radius: 22px; }
+            .card h1 { font-size: 1.25rem; }
+            .card-gif { width: 160px; height: 160px; }
+            .btn { padding: 12px 28px; font-size: 0.95rem; }
+            .blob { filter: blur(60px); opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background layers -->
+    <div class="bg-gradient"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- Floating Emojis -->
+    <div class="emoji-container">
+        <span class="floating-emoji">❤️</span><span class="floating-emoji">💖</span>
+        <span class="floating-emoji">💕</span><span class="floating-emoji">✨</span>
+        <span class="floating-emoji">💗</span><span class="floating-emoji">💝</span>
+        <span class="floating-emoji">❤️</span><span class="floating-emoji">💖</span>
+        <span class="floating-emoji">🌸</span><span class="floating-emoji">💕</span>
+        <span class="floating-emoji">✨</span><span class="floating-emoji">💗</span>
+        <span class="floating-emoji">❤️</span>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Main Card -->
+    <div class="card" id="mainCard">
+        <img class="card-gif" id="mainGif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Kucing lucu">
+        <h1 id="mainTitle">Kamu mau nggak jadi pacarku? 💕</h1>
+        <p class="subtitle" id="mainSubtitle">Pilih dengan bijak ya... 😏</p>
+
+        <div class="love-meter" id="loveMeter">
+            <div class="love-meter-label">
+                <span>💕 Love Meter</span>
+                <span id="lovePct">0%</span>
+            </div>
+            <div class="love-meter-bar"><div class="love-meter-fill" id="loveFill"></div></div>
+        </div>
+
+        <div class="btn-group" id="btnGroup">
+            <button class="btn btn-yes" id="btnYes" type="button">Mau 💖</button>
+            <button class="btn btn-no" id="btnNo" type="button">Nggak 😤</button>
+        </div>
+        <div class="escape-counter" id="escapeCounter"></div>
+    </div>
+
+<script>
+    // ===== GENERATE STARS =====
+    (function() {
+        const c = document.getElementById('starsContainer');
+        for (let i = 0; i < 80; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            s.style.left = Math.random() * 100 + '%';
+            s.style.top = Math.random() * 100 + '%';
+            s.style.setProperty('--dur', (Math.random() * 3 + 1.5) + 's');
+            s.style.animationDelay = (Math.random() * 4) + 's';
+            s.style.width = s.style.height = (Math.random() * 2.5 + 1) + 'px';
+            c.appendChild(s);
+        }
+    })();
+
+    // ===== SPARKLE CURSOR =====
+    let sparkleThrottle = 0;
+    document.addEventListener('mousemove', function(e) {
+        if (Date.now() - sparkleThrottle < 60) return;
+        sparkleThrottle = Date.now();
+        const sp = document.createElement('div');
+        sp.className = 'sparkle';
+        sp.textContent = ['✨','⭐','💫','🌟'][Math.floor(Math.random()*4)];
+        sp.style.left = (e.clientX - 7) + 'px';
+        sp.style.top = (e.clientY - 7) + 'px';
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 600);
+    });
+
+    // ===== MAIN LOGIC =====
+    const btnNo = document.getElementById('btnNo');
+    const btnYes = document.getElementById('btnYes');
+    const mainCard = document.getElementById('mainCard');
+    const mainGif = document.getElementById('mainGif');
+    const mainTitle = document.getElementById('mainTitle');
+    const mainSubtitle = document.getElementById('mainSubtitle');
+    const loveMeter = document.getElementById('loveMeter');
+    const loveFill = document.getElementById('loveFill');
+    const lovePct = document.getElementById('lovePct');
+    const escapeCounter = document.getElementById('escapeCounter');
+    const toast = document.getElementById('toast');
+
+    let escapeCount = 0;
+    let accepted = false;
+    let runawayActive = false;
+    let toastTimer = null;
+
+    const funnyMsgs = [
+        "Eits, nggak bisa kabur! 😂",
+        "Yakin pilih itu? Coba lagi~ 😏",
+        "Tombolnya nggak mau kamu pencet! 🏃‍♂️",
+        "Haha, kejar dulu dong~ 😜",
+        "Seriusan nih? Coba pikir lagi! 🤔",
+        "Nggaknya kabur tuh~ tekan Mau aja! 😆",
+        "Tombolnya malu-malu kucing 🐱",
+        "Udah nyerah aja, pencet Mau! 💖",
+        "Nggak ada pilihan Nggak ya~ 😁",
+        "Pencet Mau = dapet hadiah! 🎁",
+        "Tombolnya olahraga pagi nih 🏃",
+        "Sudah cape ngejar? Pencet Mau! 🥺",
+    ];
+
+    function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function updateLoveMeter() {
+        const pct = Math.min(escapeCount * 8, 100);
+        loveFill.style.width = pct + '%';
+        lovePct.textContent = pct + '%';
+        if (pct >= 100) {
+            lovePct.textContent = '💯 MAX!';
+            btnYes.classList.add('grow');
+        }
+    }
+
+    function runAway() {
+        if (accepted) return;
+        escapeCount++;
+
+        if (!runawayActive) {
+            runawayActive = true;
+            btnNo.classList.add('runaway');
+            loveMeter.classList.add('visible');
+        }
+
+        // Shrink button slightly each time
+        const scale = Math.max(0.55, 1 - escapeCount * 0.035);
+        btnNo.style.transform = 'scale(' + scale + ')';
+
+        // Random safe position
+        const bw = btnNo.offsetWidth * scale;
+        const bh = btnNo.offsetHeight * scale;
+        const pad = 10;
+        const maxX = window.innerWidth - bw - pad;
+        const maxY = window.innerHeight - bh - pad;
+        btnNo.style.left = Math.max(pad, Math.random() * maxX) + 'px';
+        btnNo.style.top = Math.max(pad, Math.random() * maxY) + 'px';
+
+        // Update UI
+        escapeCounter.textContent = '🏃 Tombol kabur ' + escapeCount + 'x';
+        updateLoveMeter();
+
+        // Funny toast every 2 escapes
+        if (escapeCount % 2 === 1) {
+            showToast(funnyMsgs[Math.floor(Math.random() * funnyMsgs.length)]);
+        }
+    }
+
+    btnNo.addEventListener('mouseover', runAway);
+    btnNo.addEventListener('touchstart', function(e) { e.preventDefault(); runAway(); }, { passive: false });
+
+    // ===== CONFETTI =====
+    function launchConfetti() {
+        const colors = ['#e91e63','#f44336','#ff5722','#ff9800','#ffc107','#8bc34a','#03a9f4','#9c27b0','#e040fb','#ffeb3b'];
+        for (let i = 0; i < 100; i++) {
+            const p = document.createElement('div');
+            p.className = 'confetti-piece';
+            const sz = Math.random() * 8 + 5;
+            const dur = Math.random() * 2 + 2;
+            const del = Math.random() * 1.5;
+            p.style.cssText = 'left:' + (Math.random()*100) + '%;width:' + sz + 'px;height:' + sz +
+                'px;background:' + colors[Math.floor(Math.random()*colors.length)] +
+                ';border-radius:' + (Math.random()>0.5?'50%':'2px') +
+                ';animation-duration:' + dur + 's;animation-delay:' + del + 's;';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), (dur+del)*1000+500);
+        }
+    }
+
+    // ===== HEART BURST =====
+    function heartBurst() {
+        for (let i = 0; i < 20; i++) {
+            const h = document.createElement('div');
+            h.className = 'heart-burst';
+            h.textContent = ['❤️','💖','💕','💗','🌸'][Math.floor(Math.random()*5)];
+            h.style.left = (Math.random() * 100) + '%';
+            h.style.top = (50 + Math.random() * 40) + '%';
+            h.style.animationDuration = (1 + Math.random()) + 's';
+            h.style.animationDelay = (Math.random() * 0.8) + 's';
+            h.style.fontSize = (18 + Math.random() * 20) + 'px';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 3000);
+        }
+    }
+
+    // ===== ACCEPT =====
+    btnYes.addEventListener('click', function() {
+        if (accepted) return;
+        accepted = true;
+
+        btnNo.style.display = 'none';
+        mainGif.src = 'https://media.giphy.com/media/3oEjHV0z8S7WM4MwnK/giphy.gif';
+        mainGif.alt = 'Pasangan bahagia';
+        mainTitle.innerHTML = 'Yeay! Akhirnya kita jadian! <span class="heart-pulse">❤️</span>';
+        mainSubtitle.textContent = 'Aku janji bakal sayang kamu selamanya~ 🥰';
+        btnYes.textContent = 'I Love You! 💕';
+        btnYes.classList.add('accepted');
+        btnYes.style.animation = 'popBig 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards, gentlePulse 2s ease-in-out infinite';
+        mainCard.classList.add('success');
+        escapeCounter.textContent = escapeCount > 0 ? '🎉 Tombol kabur ' + escapeCount + 'x tapi kamu tetap bilang Mau!' : '';
+        loveFill.style.width = '100%';
+        lovePct.textContent = '💯 ❤️';
+
+        showToast('SELAMAT! Kalian resmi jadian! 🎉💕');
+        launchConfetti();
+        heartBurst();
+        setTimeout(launchConfetti, 1200);
+        setTimeout(heartBurst, 800);
+        setTimeout(launchConfetti, 2500);
+    });
+</script>
+</body>
+</html>
